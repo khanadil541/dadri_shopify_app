@@ -1,0 +1,41 @@
+name = "web_pixel_ntro"
+uid = "a91628a6-61c1-f0d6-4a8a-b13044db40752d1cad51"
+type = "web_pixel_extension"
+
+
+runtime_context = "strict"
+
+[settings]
+type = "object"
+
+[settings.fields.accountID]
+name = "Account ID"
+description = "Account ID"
+type = "single_line_text_field"
+validations =  [
+  { name = "min", value = "1" }
+]
+
+[settings.fields.orgId]
+name = "Org ID"
+description = "Account ID"
+type = "single_line_text_field"
+validations =  [
+  { name = "min", value = "1" }
+]
+
+[settings.fields.orgToken]
+name = "Ord Token"
+description = "Account ID"
+type = "single_line_text_field"
+validations =  [
+  { name = "min", value = "1" }
+]
+
+[settings.fields.endpoint]
+name= "Endpoint"
+description= "server endpoint"
+type="single_line_text_field"
+validations = [
+  { name = "min", value = "1" }
+]

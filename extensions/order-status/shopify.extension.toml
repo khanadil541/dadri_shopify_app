@@ -1,0 +1,12 @@
+name = "orderStatus"
+uid = "996b463f-92b8-2bf9-6a0a-401e684fbdbd3f7ccd9a"
+type = "checkout_post_purchase"
+
+
+# [[metafields]]
+# namespace = "my-namespace"
+# key = "my-key"
+
+# [[metafields]]
+# namespace = "my-namespace"
+# key = "my-key-2"

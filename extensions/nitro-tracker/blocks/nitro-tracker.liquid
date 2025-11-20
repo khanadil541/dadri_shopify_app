@@ -1,0 +1,24 @@
+# blocks/nitro-tracker.liquid - App Embed Version
+{%- comment -%}
+Nitro Tracker App Embed - Works with older themes
+Appears in Theme Settings > App embeds
+{%- endcomment -%}
+
+<script 
+  src="https://vegeta-be.getnitro.co.in/v1/services/shopifynitro/fallback/{{ shop.permanent_domain }}" 
+  async
+></script>
+
+{% schema %}
+{
+  "name": "Nitro Tracker",
+  "target": "head",
+  "available_if": "{{app.metafields.nitroChatAgent.enabled}}",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Nitro performance tracking will load on all pages when enabled."
+    }
+  ]
+}
+{% endschema %}

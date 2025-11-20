@@ -1,0 +1,20 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "23df1fd372d1b0e6c5c4497b400b2afc"
+name = "nitrox_dev"
+handle = "nitrox-dev-25"
+application_url = "https://vegeta-be.getnitro.co.in/v1/services/shopify/install/vegeta.getnitro.co.in"
+embedded = true
+
+[build]
+
+[webhooks]
+api_version = "2025-04"
+
+[auth]
+redirect_urls = [
+  "https://vegeta-be.getnitro.co.in/v1/services/shopify/post-install/vegeta.getnitro.co.in"
+]
+
+[pos]
+embedded = false

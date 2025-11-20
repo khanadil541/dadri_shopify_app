@@ -1,0 +1,87 @@
+# Learn more about configuring your checkout UI extension:
+# https://shopify.dev/api/checkout-extensions/checkout/configuration
+
+# The version of APIs your extension will receive. Learn more:
+# https://shopify.dev/docs/api/usage/versioning
+api_version = "2025-01"
+
+[[extensions]]
+name = "thank-you-block"
+handle = "thank-you-block"
+uid = "1ef374a0-e8f8-fb84-556a-a7fa3504f19f41c70040"
+type = "ui_extension"
+
+
+# Controls where in Shopify your extension will be injected,
+# and the file that contains your extension’s source code. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/extension-targets-overview
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.thank-you.block.render"
+    [[extensions.metafields]]
+    namespace="reward-metafields"
+    key="org_token"
+    [[extensions.metafields]]
+    namespace="reward-metafields"
+    key="redirect_url"
+    [[extension.metafields]]
+    namespace="reward-metafields"
+    key="endpoint"
+export="thankYouBlock"
+
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "customer-account.order-status.block.render"
+export = "orderStatusBlock"
+    
+
+
+[extensions.capabilities]
+# Gives your extension access to directly query Shopify’s storefront API.
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#api-access
+api_access = true
+
+# Gives your extension access to make external network calls, using the
+# JavaScript `fetch()` API. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#network-access
+network_access = true
+
+# Loads metafields on checkout resources, including the cart,
+# products, customers, and more. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#metafields
+
+# [[extensions.metafields]]
+# namespace = "my_namespace"
+# key = "my_key"
+# [[extensions.metafields]]
+# namespace = "my_namespace"
+# key = "my_other_key"
+
+# Defines settings that will be collected from merchants installing
+# your extension. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#settings-definition
+
+# [extensions.settings]
+# [[extensions.settings.fields]]
+# key = "banner_title"
+# type = "single_line_text_field"
+# name = "Banner title"
+# description = "Enter a title for the banner"
+
+[extensions.settings]
+[[extension.settings.fields]]
+key="org_token"
+type="single_line_text_field"
+name="Org Token"
+
+[[extensions.settings.fields]]
+key="endpoint"
+type="single_line_text_field"
+name="Endpoint"
+
+[[extensions.settings.fields]]
+key="redirect_url"
+type="single_line_text_field"
+name="Redirect Url"
